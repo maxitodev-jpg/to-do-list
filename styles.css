@@ -42,6 +42,8 @@ body {
     width: 100vw;   
     background-color: #0e220e;
     color: #fbff89;
+    overflow-y: hidden;
+    overflow-x: hidden;
 }
 
 .page {
@@ -54,16 +56,19 @@ body {
 
 .principal {
     display: flex;
+    flex-grow: 1;         
+    height: 100vh;
+    overflow: hidden;      
 }
 
 .principal-content {
     height: 100vh;
-    width: 80vw;
+    width: 100%;           
     display: flex; 
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    margin: auto;
+    padding: 2rem;
 }
 
 .principal-text {
@@ -107,6 +112,8 @@ body {
     padding: 2rem 1rem;
     padding-top: 0;
     height: 100vh;
+    width: 300px;     
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     flex-direction: column;
@@ -118,7 +125,7 @@ body {
 h1 {
     margin: 0.5rem;
     padding: 0.5rem 1rem;
-    font-size: 30px;
+    font-size: 2.5rem;
     font-weight: 500;
     font-family: Dynapuff;
     background-color: #5f5f2c;
@@ -137,12 +144,12 @@ h1 {
 }
 
 .profile-img {
-    height: 3.5rem;
-    width: 3.5rem;
+    height: 4rem;
+    width: 4rem;
 }
 
 .profile-name {
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     color: #203022;
 }
 
@@ -169,4 +176,94 @@ h1 {
 .navbar-icon {
     width: 1.5rem;
     margin-right: 1rem;
+}
+
+/* Formulario Nueva Tarea */
+
+.form-container {
+    max-width: 600px;
+    margin: 0 auto;        /* Lo centra perfectamente en el espacio restante */
+    align-items: stretch;  /* Hace que los inputs se expandan a lo ancho */
+}
+
+.form-title {
+    font-family: "DynaPuff";
+    font-size: 3rem;
+    color: #fbff89;
+    text-shadow: 3px 3px 0px #5f5f2c;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-group label {
+    font-size: 1.2rem;
+    color: #fbff89;
+}
+
+.task-form input, 
+.task-form textarea, 
+.task-form select {
+    background-color: #22502c;
+    border: 2px solid #a39f62;
+    border-radius: 15px;
+    padding: 1rem;
+    color: #fbff89;
+    font-family: "Outfit";
+    font-size: 1.1rem;
+    outline: none;
+}
+
+.task-form input::placeholder, 
+.task-form textarea::placeholder {
+    color: #a39f62;
+}
+
+.task-form textarea {
+    resize: none;
+    height: 120px;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-row .input-group {
+    flex: 1;
+}
+
+.save-task-btn {
+    padding: 1.5rem;
+    margin-top: 1rem;
+    font-size: 2rem;
+    background-color: #f8fe87;
+    border: none;
+    border-radius: 30px;
+    color: #21654c;
+    font-family: "DynaPuff";
+    cursor: pointer;
+    filter: drop-shadow(4px 4px 0 #5f5f2c);
+    text-shadow: 0.5px 0.5px 0px #000;
+    transition: 0.2s;
+}
+
+.save-task-btn:active {
+    filter: drop-shadow(2px 2px 0 #5f5f2c);
+    transform: translate(2px, 2px);
+}
+
+.form-container {
+    display: none;
 }

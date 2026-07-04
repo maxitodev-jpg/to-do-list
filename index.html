@@ -28,6 +28,34 @@
                 <p class="principal-text here">Here</p>
                 <a href="" class="new-task-p"><img src="icons/more.png" class="mas-newtask">New Task</a>
             </div>
+        <div class="principal-content form-container">
+            <h2 class="form-title">Create New Task</h2>
+            <form class="task-form">
+                <div class="input-group">
+                    <label for="task-title">Task Name</label>
+                    <input type="text" id="task-title" placeholder="What's next?" required>
+                </div>
+                <div class="input-group">
+                    <label for="task-desc">Description</label>
+                    <textarea id="task-desc" placeholder="Add some details..."></textarea>
+                </div>
+            
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="task-date">Due Date</label>
+                        <input type="date" id="task-date">
+                    </div>
+                    <div class="input-group">
+                        <label for="task-category">Category</label>
+                        <select id="task-category">
+                            <option value="tasks">My Tasks</option>
+                            <option value="today">Today</option>
+                        </select>
+                    </div>
+                </div>
+                    <button type="submit" class="save-task-btn">Save Task</button>
+            </form>
+        </div>
         </div>
     </div>
     <script src="index.js"></script>
