@@ -267,3 +267,428 @@ h1 {
 .form-container {
     display: none;
 }
+
+/* Contenedor de Tareas */
+.tasks-container {
+    display: none; /* Empieza oculto */
+    justify-content: flex-start;
+    align-items: stretch;
+    overflow-y: auto;
+}
+
+.tasks-title {
+    font-family: "DynaPuff";
+    font-size: 3rem;
+    color: #fbff89;
+    text-shadow: 3px 3px 0px #5f5f2c;
+    margin-bottom: 2rem;
+}
+
+.tasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Tarjeta de Tarea Individual */
+.task-card {
+    background-color: #22502c;
+    border: 2px solid #a39f62;
+    border-radius: 20px;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 4px 4px 0px #5f5f2c;
+}
+
+.task-info h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.6rem;
+    color: #f8fe87;
+}
+
+.task-info p {
+    margin: 0;
+    font-weight: 400;
+    color: #e2e7a2;
+}
+
+.task-meta {
+    text-align: right;
+    font-size: 1rem;
+    color: #a39f62;
+}
+
+/* Ocultar pantallas secundarias por defecto */
+#form-screen, 
+#tasks-screen {
+    display: none;
+}
+
+/* Cabecera y Filtro de Tareas */
+.tasks-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto 1.5rem auto;
+}
+
+.filter-select {
+    background-color: #22502c;
+    border: 2px solid #a39f62;
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    color: #fbff89;
+    font-family: "Outfit";
+    font-size: 1.1rem;
+    outline: none;
+    cursor: pointer;
+}
+
+/* Botones de Acción en la Tarjeta */
+.task-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.btn-edit, .btn-delete {
+    border: none;
+    border-radius: 8px;
+    padding: 0.4rem 0.8rem;
+    font-family: "DynaPuff";
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-edit {
+    background-color: #f8fe87;
+    color: #21654c;
+}
+
+.btn-delete {
+    background-color: #a33b3b;
+    color: #fbff89;
+}
+
+.btn-edit:hover, .btn-delete:hover {
+    filter: brightness(1.2);
+}   
+/* --- Contenedor Principal Calendario --- */
+#calendar-screen {
+    display: none;
+}
+
+.calendar-container {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+    padding: 2rem;
+    gap: 2rem;
+    width: 100%;
+}
+
+/* --- Columna Izquierda (70%) --- */
+.calendar-left {
+    flex: 7;
+    display: flex;
+    flex-direction: column;
+    background-color: #22502c;
+    border: 2px solid #a39f62;
+    border-radius: 30px;
+    padding: 2rem;
+    box-shadow: 4px 4px 0px #5f5f2c;
+}
+
+/* Toolbar y Filtros */
+.calendar-toolbar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.view-switcher {
+    display: flex;
+    background-color: #0e220e;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #a39f62;
+}
+
+.view-btn {
+    background: none;
+    border: none;
+    color: #a39f62;
+    padding: 0.5rem 1.5rem;
+    font-family: "DynaPuff";
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.view-btn.active, .view-btn:hover {
+    background-color: #f8fe87;
+    color: #21654c;
+}
+
+.calendar-filters {
+    display: flex;
+    gap: 1rem;
+}
+
+.filter-input {
+    background-color: #0e220e;
+    border: 1px solid #a39f62;
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    color: #fbff89;
+    font-family: "Outfit";
+    outline: none;
+}
+
+/* Header Calendario */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.month-title {
+    font-family: "DynaPuff";
+    font-size: 2.5rem;
+    margin: 0;
+    color: #fbff89;
+    text-shadow: 2px 2px 0px #5f5f2c;
+}
+
+.cal-arrow {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #f8fe87;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.cal-arrow:hover {
+    transform: scale(1.2);
+}
+
+/* Grilla Calendario */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    flex-grow: 1;
+}
+
+.day-name {
+    text-align: center;
+    font-family: "DynaPuff";
+    color: #a39f62;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.cal-date {
+    background-color: rgba(14, 34, 14, 0.4);
+    border: 1px solid rgba(163, 159, 98, 0.3);
+    border-radius: 15px;
+    min-height: 80px;
+    padding: 0.5rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.cal-date:not(.empty):hover {
+    background-color: rgba(248, 254, 135, 0.1);
+    border-color: #f8fe87;
+}
+
+.cal-date.today {
+    border: 2px solid #f8fe87;
+    background-color: rgba(248, 254, 135, 0.05);
+}
+
+.cal-date.selected {
+    background-color: #f8fe87;
+    color: #21654c;
+    box-shadow: inset 3px 3px 0 #a39f62;
+}
+
+.empty {
+    visibility: hidden;
+}
+
+/* Indicadores de Tareas (Puntitos) */
+.task-dots {
+    display: flex;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 5px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.prio-high { background-color: #ff6b6b; }  /* Rojo */
+.prio-med { background-color: #ffd93d; }   /* Amarillo */
+.prio-low { background-color: #6bcb77; }   /* Verde */
+
+
+/* --- Columna Derecha (30%) --- */
+.calendar-right {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    background-color: #1a3c21;
+    border: 2px solid #a39f62;
+    border-radius: 30px;
+    padding: 2rem;
+    box-shadow: 4px 4px 0px #5f5f2c;
+}
+
+.agenda-header {
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #22502c;
+    padding-bottom: 1rem;
+}
+
+.agenda-date {
+    font-family: "DynaPuff";
+    font-size: 1.8rem;
+    margin: 0 0 0.5rem 0;
+}
+
+.task-count {
+    color: #a39f62;
+    font-size: 1.1rem;
+}
+
+.agenda-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.agenda-item {
+    background-color: #22502c;
+    border-radius: 15px;
+    padding: 1rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    border: 1px solid #a39f62;
+    transition: transform 0.2s;
+    cursor: grab; /* Preparando para Drag & Drop */
+}
+
+.agenda-item:hover {
+    transform: translateY(-2px);
+}
+
+.agenda-time {
+    font-family: "DynaPuff";
+    color: #f8fe87;
+    font-size: 1.1rem;
+    min-width: 50px;
+}
+
+.agenda-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.agenda-title-row h4 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #fbff89;
+}
+
+.agenda-status {
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+    display: inline-block;
+}
+
+.agenda-status.pending { color: #a39f62; }
+.agenda-status.completed { color: #6bcb77; text-decoration: line-through; }
+
+.agenda-new-btn {
+    width: 100%;
+    margin-top: 1.5rem;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.mas-newtask-mini {
+    width: 1.5rem;
+    height: 1.5rem;
+    filter: saturate(5) grayscale(9) drop-shadow(1px 1px 0 #000);
+}
+
+.calendar-left {
+    /* Mantené todo lo que ya tenés y sumale esta línea: */
+    overflow-y: auto;
+}
+
+.cal-date {
+    /* Mantené lo demás, pero cambiale el min-height a este valor: */
+    min-height: 60px; 
+}
+
+/* Custom Scrollbar para Myta */
+.calendar-left::-webkit-scrollbar,
+.agenda-list::-webkit-scrollbar,
+.tasks-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.calendar-left::-webkit-scrollbar-track,
+.agenda-list::-webkit-scrollbar-track,
+.tasks-container::-webkit-scrollbar-track {
+    background: rgba(14, 34, 14, 0.4); 
+    border-radius: 10px;
+}
+
+.calendar-left::-webkit-scrollbar-thumb,
+.agenda-list::-webkit-scrollbar-thumb,
+.tasks-container::-webkit-scrollbar-thumb {
+    background: #a39f62; 
+    border-radius: 10px;
+}
+
+.calendar-left::-webkit-scrollbar-thumb:hover,
+.agenda-list::-webkit-scrollbar-thumb:hover,
+.tasks-container::-webkit-scrollbar-thumb:hover {
+    background: #f8fe87; 
+}
+
+/* Fix para que los días no se rompan */
+.cal-date {
+    min-height: 60px; /* Evita desbordes verticales */
+}

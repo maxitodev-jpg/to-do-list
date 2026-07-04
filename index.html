@@ -23,41 +23,118 @@
             </nav>
         </div>
         <div class="principal">
-            <div class="principal-content">
+            <!-- Pantalla 1: Bienvenida -->
+            <div id="welcome-screen" class="principal-content">
                 <p class="principal-text">Your Workflow,</p>
                 <p class="principal-text here">Here</p>
                 <a href="" class="new-task-p"><img src="icons/more.png" class="mas-newtask">New Task</a>
             </div>
-        <div class="principal-content form-container">
-            <h2 class="form-title">Create New Task</h2>
-            <form class="task-form">
-                <div class="input-group">
-                    <label for="task-title">Task Name</label>
-                    <input type="text" id="task-title" placeholder="What's next?" required>
-                </div>
-                <div class="input-group">
-                    <label for="task-desc">Description</label>
-                    <textarea id="task-desc" placeholder="Add some details..."></textarea>
-                </div>
-            
-                <div class="form-row">
+        
+            <!-- Pantalla 2: Formulario -->
+            <div id="form-screen" class="principal-content form-container">
+                <h2 class="form-title">Create New Task</h2>
+                <form class="task-form">
                     <div class="input-group">
-                        <label for="task-date">Due Date</label>
-                        <input type="date" id="task-date">
+                        <label for="task-title">Task Name</label>
+                        <input type="text" id="task-title" placeholder="What's next?" required>
                     </div>
                     <div class="input-group">
-                        <label for="task-category">Category</label>
-                        <select id="task-category">
-                            <option value="tasks">My Tasks</option>
-                            <option value="today">Today</option>
-                        </select>
+                        <label for="task-desc">Description</label>
+                        <textarea id="task-desc" placeholder="Add some details..."></textarea>
                     </div>
-                </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="task-date">Due Date</label>
+                            <input type="date" id="task-date">
+                        </div>
+                        <div class="input-group">
+                            <label for="task-category">Category</label>
+                            <select id="task-category">
+                                <option value="tasks">My Tasks</option>
+                                <option value="today">Today</option>
+                            </select>
+                        </div>
+                    </div>
                     <button type="submit" class="save-task-btn">Save Task</button>
-            </form>
+                </form>
+            </div>
+        
+            <!-- Pantalla 3: Mis Tareas -->
+            <div id="tasks-screen" class="principal-content tasks-container">
+                <div class="tasks-header">
+                    <h2 class="tasks-title">My Tasks</h2>
+                    <select id="filter-category" class="filter-select">
+                        <option value="all">All</option>
+                        <option value="tasks">My Tasks</option>
+                        <option value="today">Today</option>
+                    </select>
+                </div>
+                <div class="tasks-list">
+                    <!-- JS inyectará las tareas acá -->
+                </div>
+            </div>
+            <!-- Pantalla 4: Calendario -->
+    <div id="calendar-screen" class="principal-content calendar-container">
+        
+        <!-- Columna Izquierda: Calendario (70%) -->
+        <div class="calendar-left">
+            <div class="calendar-toolbar">
+                <div class="view-switcher">
+                    <button class="view-btn active">Month</button>
+                    <button class="view-btn">Week</button>
+                    <button class="view-btn">Day</button>
+                </div>
+                <div class="calendar-filters">
+                    <input type="text" placeholder="Search tasks..." class="filter-input">
+                    <select class="filter-select">
+                        <option value="all">Priority</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                    <select class="filter-select">
+                        <option value="all">Category</option>
+                        <option value="tasks">My Tasks</option>
+                        <option value="today">Today</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Cabecera del Mes -->
+            <div class="calendar-header">
+                <button class="cal-arrow" id="prev-month">❮</button>
+                <h2 class="month-title" id="month-display">July 2026</h2>
+                <button class="cal-arrow" id="next-month">❯</button>
+            </div>
+
+            <!-- Grilla del Calendario -->
+            <div class="calendar-grid">
+                <div class="day-name">Sun</div><div class="day-name">Mon</div>
+                <div class="day-name">Tue</div><div class="day-name">Wed</div>
+                <div class="day-name">Thu</div><div class="day-name">Fri</div><div class="day-name">Sat</div>
+                
+                <!-- JS inyectará los días acá adentro -->
+                <div id="cal-days-container" style="display: contents;"></div>
+            </div>
         </div>
+
+        <!-- Columna Derecha: Agenda (30%) -->
+        <div class="calendar-right">
+            <div class="agenda-header">
+                <h3 class="agenda-date" id="agenda-date-display">July 14, 2026</h3>
+                <span class="task-count" id="agenda-task-count">0 Tasks</span>
+            </div>
+
+            <div class="agenda-list" id="agenda-list">
+                <!-- JS inyectará las tareas de la agenda acá -->
+            </div>
+
+            <button class="save-task-btn agenda-new-btn" id="btn-agenda-new-task">
+                <img src="icons/more.png" class="mas-newtask-mini"> New Task
+            </button>
         </div>
     </div>
-    <script src="index.js"></script>
+</div>
+<script src="index.js"></script>
 </body>
 </html>
