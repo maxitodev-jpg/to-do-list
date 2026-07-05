@@ -607,6 +607,11 @@ h1 {
     transform: translateY(-2px);
 }
 
+.agenda-item:active {
+    cursor: grabbing;
+    opacity: 0.6;
+}
+
 .agenda-time {
     font-family: "DynaPuff";
     color: #f8fe87;
@@ -691,4 +696,16 @@ h1 {
 /* Fix para que los días no se rompan */
 .cal-date {
     min-height: 60px; /* Evita desbordes verticales */
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    color: #fbff89;
+    margin-bottom: 0.3rem;
+    font-family: "Outfit";
 }

@@ -47,6 +47,20 @@
                             <label for="task-date">Due Date</label>
                             <input type="date" id="task-date">
                         </div>
+                        <!-- Agregá esto dentro de tu <form class="task-form">, cerca de la fecha -->
+                    <div class="form-group">
+                        <label for="task-time">Time</label>
+                        <input type="time" id="task-time" class="form-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority" class="form-input">
+                            <option value="low">Low (Green)</option>
+                            <option value="medium">Medium (Yellow)</option>
+                            <option value="high">High (Red)</option>
+                        </select>
+                    </div>
                         <div class="input-group">
                             <label for="task-category">Category</label>
                             <select id="task-category">

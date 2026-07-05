@@ -13,6 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const calendarScreen = document.getElementById('calendar-screen');
     const btnCalendarSidebar = document.querySelector('.navbar-item.calendar');
 
+    const viewButtons = document.querySelectorAll('.view-btn');
+    let currentView = 'month'; // Puede ser 'month', 'week' o 'day'
+
     let tasks = [];
     let editingId = null; // Variable para saber si estamos creando o editando
 
@@ -34,62 +37,133 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderCalendar() {
         calDaysContainer.innerHTML = '';
-        monthDisplay.innerText = `${monthNames[currentMonth]} ${currentYear}`;
+        
+        // Convertimos el string a objeto Date para la matemática
+        const [y, m, d] = selectedDateString.split('-');
+        const selectedDateObj = new Date(y, m - 1, d); 
 
-        const firstDayOfMonth = new Date(currentYear, currentMonth, 1).getDay();
-        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        if (currentView === 'month') {
+            monthDisplay.innerText = `${monthNames[currentMonth]} ${currentYear}`;
 
-        // Celdas vacías previas al inicio del mes
-        for (let i = 0; i < firstDayOfMonth; i++) {
-            const emptyDiv = document.createElement('div');
-            emptyDiv.className = 'cal-date empty';
-            calDaysContainer.appendChild(emptyDiv);
-        }
+            const firstDayOfMonth = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
 
-        // Días del mes
-        for (let i = 1; i <= daysInMonth; i++) {
-            const dayDiv = document.createElement('div');
-            dayDiv.className = 'cal-date';
-            
-            // Formatear la fecha actual del loop para comparar
-            const loopDateString = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
-            
-            dayDiv.innerHTML = `<span class="date-num">${i}</span>`;
-
-            // Marcar si es el día seleccionado
-            if (loopDateString === selectedDateString) {
-                dayDiv.classList.add('selected');
+            // Celdas vacías
+            for (let i = 0; i < firstDayOfMonth; i++) {
+                const emptyDiv = document.createElement('div');
+                emptyDiv.className = 'cal-date empty';
+                calDaysContainer.appendChild(emptyDiv);
             }
 
-            // Buscar tareas para este día y pintar puntitos
-            const tasksForDay = tasks.filter(t => t.date === loopDateString);
-            if (tasksForDay.length > 0) {
-                const dotsContainer = document.createElement('div');
-                dotsContainer.className = 'task-dots';
+            // Días del mes
+            for (let i = 1; i <= daysInMonth; i++) {
+                const loopDateString = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+                calDaysContainer.appendChild(createDayElement(loopDateString, i));
+            }
+        } 
+        
+        else if (currentView === 'week') {
+            monthDisplay.innerText = `Week of ${monthNames[selectedDateObj.getMonth()]} ${selectedDateObj.getDate()}`;
+
+            // Buscar el domingo de esta semana
+            const startOfWeek = new Date(selectedDateObj);
+            startOfWeek.setDate(selectedDateObj.getDate() - selectedDateObj.getDay());
+
+            // Dibujar los 7 días
+            for (let i = 0; i < 7; i++) {
+                const currentDay = new Date(startOfWeek);
+                currentDay.setDate(startOfWeek.getDate() + i);
                 
-                tasksForDay.slice(0, 3).forEach(t => { // Máximo 3 puntitos para no saturar
-                    const dot = document.createElement('span');
-                    // Asignamos color por prioridad (si existe, sino default verde)
-                    const prioClass = t.priority === 'high' ? 'prio-high' : (t.priority === 'medium' ? 'prio-med' : 'prio-low');
-                    dot.className = `dot ${prioClass}`;
-                    dotsContainer.appendChild(dot);
-                });
-                dayDiv.appendChild(dotsContainer);
+                const loopDateString = currentDay.toISOString().split('T')[0];
+                const dayDiv = createDayElement(loopDateString, currentDay.getDate());
+                dayDiv.style.minHeight = '120px'; // Un poco más alto para esta vista
+                
+                calDaysContainer.appendChild(dayDiv);
             }
-
-            // Evento para seleccionar el día
-            dayDiv.addEventListener('click', () => {
-                selectedDateString = loopDateString;
-                renderCalendar(); // Re-renderiza para mover la selección visual
-                renderAgenda();   // Actualiza la columna derecha
-            });
-
+        } 
+        
+        else if (currentView === 'day') {
+            monthDisplay.innerText = `${monthNames[selectedDateObj.getMonth()]} ${selectedDateObj.getDate()}, ${selectedDateObj.getFullYear()}`;
+            
+            const dayDiv = createDayElement(selectedDateString, selectedDateObj.getDate());
+            dayDiv.style.minHeight = '300px'; 
+            dayDiv.style.gridColumn = '1 / -1'; // Ocupa todo el ancho
+            
             calDaysContainer.appendChild(dayDiv);
         }
     }
 
+    // --- FUNCIÓN AUXILIAR PARA CREAR EL DÍA ---
+    function createDayElement(loopDateString, dayNumber) {
+        const dayDiv = document.createElement('div');
+        dayDiv.className = 'cal-date';
+        dayDiv.innerHTML = `<span class="date-num">${dayNumber}</span>`;
+
+        if (loopDateString === selectedDateString) dayDiv.classList.add('selected');
+
+        // Puntitos de tareas
+        const tasksForDay = tasks.filter(t => t.date === loopDateString);
+        if (tasksForDay.length > 0) {
+            const dotsContainer = document.createElement('div');
+            dotsContainer.className = 'task-dots';
+            
+            tasksForDay.slice(0, 3).forEach(t => {
+                const prioClass = t.priority === 'high' ? 'prio-high' : (t.priority === 'medium' ? 'prio-med' : 'prio-low');
+                const dot = document.createElement('span');
+                dot.className = `dot ${prioClass}`;
+                dotsContainer.appendChild(dot);
+            });
+            dayDiv.appendChild(dotsContainer);
+        }
+
+        // Click para seleccionar
+        dayDiv.addEventListener('click', () => {
+            selectedDateString = loopDateString;
+            
+            // Sincronizar el mes actual por si clickeamos un día de otro mes en vista semanal
+            const newDate = new Date(loopDateString + 'T00:00:00');
+            currentMonth = newDate.getMonth();
+            currentYear = newDate.getFullYear();
+            
+            renderCalendar(); 
+            renderAgenda();   
+        });
+
+        // DRAG & DROP: El Buzón
+        dayDiv.addEventListener('dragover', (e) => e.preventDefault());
+
+        dayDiv.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const taskId = e.dataTransfer.getData('text/plain');
+            const draggedTask = tasks.find(t => t.id === taskId);
+            
+            if (draggedTask) {
+                draggedTask.date = loopDateString; 
+                renderCalendar();
+                renderAgenda();
+            }
+        });
+
+        return dayDiv;
+    }
+
+
+viewButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        // Sacar clase 'active' a todos y ponérsela al que clickeaste
+        viewButtons.forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+
+        // Cambiar la variable ('month', 'week', o 'day') leyendo el texto del botón
+        currentView = e.target.innerText.toLowerCase();
+        
+        // Volver a dibujar el calendario con la nueva vista
+        renderCalendar(); 
+    });
+});
+
     function renderAgenda() {
-        // Formatear la fecha para el título (ej: July 14, 2026)
+        // Formatear la fecha para el título
         const [y, m, d] = selectedDateString.split('-');
         agendaDateDisplay.innerText = `${monthNames[parseInt(m) - 1]} ${parseInt(d)}, ${y}`;
 
@@ -107,8 +181,16 @@ document.addEventListener('DOMContentLoaded', () => {
             
             const item = document.createElement('div');
             item.className = 'agenda-item';
+            
+            // 1. Drag & Drop: Habilitar el paquete y pegarle la etiqueta (ID)
+            item.setAttribute('draggable', 'true');
+            item.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('text/plain', task.id);
+            });
+
+            // 2. Armar el HTML interno con los datos reales
             item.innerHTML = `
-                <div class="agenda-time">--:--</div> <!-- Por ahora sin hora específica -->
+                <div class="agenda-time">${task.time || '--:--'}</div>
                 <div class="agenda-details">
                     <div class="agenda-title-row">
                         <span class="dot ${prioClass}"></span>
@@ -117,9 +199,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="agenda-status pending">Pending</span>
                 </div>
             `;
+            
+            // 3. Insertar en la lista (Si había un error antes, esto nunca se ejecutaba)
             agendaList.appendChild(item);
         });
-    }
+}
 
     // Controles de mes
     document.getElementById('prev-month')?.addEventListener('click', () => {
@@ -221,7 +305,9 @@ document.addEventListener('DOMContentLoaded', () => {
             title: document.getElementById('task-title').value,
             desc: document.getElementById('task-desc').value,
             date: document.getElementById('task-date').value,
-            category: document.getElementById('task-category').value
+            category: document.getElementById('task-category').value,
+            time: document.getElementById('task-time').value,
+            priority: document.getElementById('task-priority').value
         };
 
         if (editingId) {
@@ -269,3 +355,4 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
